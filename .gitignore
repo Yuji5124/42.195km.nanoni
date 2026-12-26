@@ -4,3 +4,4 @@ dist/
 *.log
 trampoline/tools/out/
 boxing/tools/out/
+trailer/out/
