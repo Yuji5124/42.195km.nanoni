@@ -70,7 +70,7 @@ export const SHOTS = [
   tr({ id: 't_space', q: 'attempt=9', until: 'document.getElementById("zone").textContent.includes("SPACE")', max: 80, after: 1.5, n: 96,
     cam: ['__tramp.camera', 'const o=__tramp.athlete.pivot.getWorldPosition(__tramp.camera.position.clone()); const a=L(-.5,.35,k); return {p:[o.x+Math.sin(a)*5.2,o.y+1.5,o.z+Math.cos(a)*5.2],l:[o.x,o.y+.35,o.z],fov:46}'] }),
   // ---- サッカー
-  so({ id: 's_wide', q: 'start', skip: 15.4, n: 48 }),
+  so({ id: 's_wide', q: 'start', css: SO + '#opening,#big{opacity:0!important}', skip: 15.4, n: 48 }),
   so({ id: 's_ticket', q: 'start', skip: 19.6, n: 48 }),
   so({ id: 's_seek', q: 'auto&skip&findAt=100&warp=60', skip: 8, n: 60 }),
   so({ id: 's_found', q: 'auto&skip&findAt=100&warp=40', until: '__soccer.phase==="found"', max: 120, n: 60 }),

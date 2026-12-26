@@ -13,14 +13,15 @@ const CUTS = [
   cut(32, 34, 'f_start'), cut(34, 36, 'f_grav', { hit: 1 }), cut(36, 38, 'f_mirror', { hit: 1 }), cut(38, 40, 'f_half', { at: 6 }),
   cut(40, 42, 'e_norm'), cut(42, 44, 'e_rpg', { hit: 1 }), cut(44, 45, 'e_fight', { hit: 1 }), cut(45, 46, 'e_twist', { hit: 1 }), cut(46, 47, 'e_stick', { hit: 1 }), cut(47, 48, 'e_crowd', { hit: 1 }),
   cut(48, 50, 't_norm'), cut(50, 52, 't_type', { hit: 1 }), cut(52, 54, 't_roof'), cut(54, 56, 't_out', { hit: 1, at: 14 }), cut(56, 60, 't_space'),
-  cut(60, 62, 's_wide'), cut(62, 64, 's_ticket'), cut(64, 66, 's_seek'), cut(66, 67.5, 's_found', { hit: 1 }), cut(67.5, 70, 's_block', { shake: 6 }),
+  cut(60, 62, 's_wide'), cut(62, 64, 's_ticket'), cut(64, 66, 's_seek'), cut(66, 67.5, 's_found', { hit: 1 }), cut(67.5, 70, 's_block', { shake: 5, at: 26 }),
   cut(70, 72, 'b_norm'), ...['side', 'fps', 'rhythm', '8bit', 'top', 'cctv', 'phone', 'tele'].map((k, i) => cut(72 + i, 73 + i, 'b_' + k, { hit: 1.4 })),
   cut(80, 82, 'p_miracle', { at: 2 }), cut(82, 84, 'p_run', { at: 28 }), cut(84, 86, 'p_mother'), cut(86, 89, 'p_miracle', { at: 29, hit: 1 }),
   cut(89, 91, 'r_norm', { crop: 1 }), cut(91, 93, 'r_norm', { at: 24, uncrop: 1 }), cut(93, 95, 'r_fall', { hit: 1.4 }), cut(95, 98, 'r_count', { hit: 1 }),
 ];
 // 畳みかけ: 1 拍 → 半拍 → 1/4 拍
 {
-  const pool = ['m_wire', 'e_split', 'b_fps@20', 't_type@30', 'm_side90', 's_block@30', 'e_giant', 'b_slow', 'm_top', 'p_miracle@44', 'f_all', 'r_fall@20', 'm_cctv', 'e_ps1', 'b_qte', 'm_flip@24', 't_out@30', 'e_twist@16', 'b_rhythm@16', 'm_sky@24', 'e_fight@14', 'm_dog2@14', 'r_count@30', 'b_8bit@14', 't_space@40', 'e_stick@14', 'f_mirror@20', 'b_top@14', 'm_side@20', 'e_rpg@20', 'p_mother@10', 'm_go@20'];
+  // 走る → 跳ぶ → 殴る → 座れない → なのに。
+  const pool = ['m_wire', 'm_side90', 't_type@24', 't_space@36', 'b_fps@20', 'b_8bit@14', 'b_slow@4', 'b_qte@2', 's_block@40', 's_seek@4', 's_ticket@8', 's_block@46', 's_found@4', 's_seek@18', 's_wide@8', 's_block@52', 'e_twist@16', 'm_flip@24', 'r_fall@18', 'e_giant@10'];
   let b = 98, i = 0;
   while (b < 107) { const d = b < 102 ? 1 : b < 104 ? .5 : .25; const [s, at] = pool[i++ % pool.length].split('@'); CUTS.push(cut(b, Math.min(107, b + d), s, { at: +(at ?? 0), hit: d >= .5 ? .8 : .3 })); b += d; }
 }
@@ -92,7 +93,7 @@ async function draw(f) {
     finish(f, gr, vg); x.fillStyle = '#000'; x.fillRect(0, 0, W, PY); x.fillRect(0, PY + PH, W, H);
   }
   // 第 1 幕の明朝
-  for (const [t, s, e] of SERIOUS) if (b >= s && b < e) { const k = (b - s) / (e - s), a = Math.min(cl((b - s) / .8), cl((e - b) / .35)); put(t, W / 2, H / 2 + 6, 74, MIN, { ls: L(20, 30, k), a, sh: .9, glow: 14 }); }
+  for (const [t, s, e] of SERIOUS) if (b >= s && b < e) { const k = (b - s) / (e - s), a = Math.min(cl((b - s) / .8), cl((e - b) / .35)), low = ['すべては、', 'この瞬間のために。', 'それでも、走る。'].includes(t); if (low) { const g = x.createLinearGradient(0, PY + PH - 260, 0, PY + PH); g.addColorStop(0, 'rgba(4,6,16,0)'); g.addColorStop(1, `rgba(4,6,16,${.85 * a})`); x.fillStyle = g; x.fillRect(0, PY + PH - 260, W, 260); } put(t, W / 2, low ? PY + PH - 92 : H / 2 + 6, 74, MIN, { ls: L(20, 30, k), a, sh: .9, glow: 14 }); }
   if (b >= 5 && b < 15.5) put('全編、ゲームの中で撮影しています。', W - 60, H - 66, 24, MIN, { ls: 4, align: 'right', a: Math.min(cl((b - 5) / 1), cl((15.5 - b) / .5)) * .6 });
   // なのに。（16 拍）
   if (b >= 16 && b < 18) {
